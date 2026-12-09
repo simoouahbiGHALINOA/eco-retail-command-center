@@ -1,5 +1,7 @@
-# Architecture
+# Retail operations architecture
 
-A typed command-center engine with explicit domain commands, validation, and an execution history.
+The `internal/commandcenter` package turns caller-supplied operational snapshots into a deterministic action queue. Its inputs are store/SKU stock positions, fulfillment orders, shift coverage, and an explicit evaluation time. It validates record identity and numeric invariants before deriving replenishment, late-order, and staffing actions.
 
-The domain engine validates commands, rejects duplicate identifiers, and executes in deterministic priority order. The retail commerce demo is intentionally offline and uses no external infrastructure.
+Priority order is critical (out of stock), high (low stock or overdue open order), then medium (staffing gap). Ties are resolved by store, reference, and action kind so the same snapshot always produces the same output. The package is pure in-memory logic: it has no database, network client, clock lookup, or persistent side effect.
+
+`cmd/demo` supplies illustrative synthetic data to show the package contract. It is not a live retail feed or operational recommendation service. `docs/index.html` is a static overview and the Pages workflow uploads only the `docs/` directory.

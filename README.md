@@ -1,16 +1,26 @@
 # eco-retail-command-center
 
-A typed command-center engine with explicit domain commands, validation, and an execution history.
+A deterministic, offline operations board for surfacing store replenishment, overdue fulfillment, and staffing-coverage actions.
 
-## Domain
+## What it does
 
-This repository implements retail commerce behavior around products and order records.
+`BuildActionQueue` validates a batch of store snapshots and produces an actionable queue:
+
+- Flags zero-on-hand SKUs as critical and other at/below-reorder items as high priority.
+- Suggests units needed to bring each item to its target stock.
+- Escalates overdue open fulfillment orders, while ignoring fulfilled/cancelled orders.
+- Identifies store shifts below required staffing and reports the coverage gap.
+- Sorts all actions deterministically by priority, store, reference, and action kind.
+
+Invalid timestamps, negative counts, inconsistent stock targets, duplicate records, and unknown order states fail validation rather than producing a misleading board.
 
 ## Run
 
 ```powershell
 go run ./cmd/demo
 ```
+
+The demo is intentionally self-contained and uses only synthetic store, stock, order, and shift data. It makes no network calls and does not connect to a point-of-sale, inventory, fulfillment, or staffing system.
 
 ## Validate
 
@@ -21,11 +31,9 @@ go test ./...
 go build ./...
 ```
 
-## Architecture
+## Documentation
 
-- Typed domain model
-- Explicit validation and invariants
-- Deterministic core logic
-- Command-line demonstration
-- Unit tests
-- GitHub Actions CI
+- [Architecture](docs/architecture.md)
+- [Operations board overview](docs/index.html)
+
+The Pages workflow publishes the static `docs/` directory; it does not configure repository Pages settings.
