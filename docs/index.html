@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline retail operations action queue for replenishment, fulfillment, and store coverage.">
+  <title>Retail Operations Command Center</title>
+  <style>
+    :root { color-scheme: light; --ink: #17352b; --muted: #527064; --paper: #f2f7f3; --card: #fff; --green: #18734f; --line: #d7e5dc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    main { width: min(980px, 92vw); margin: 0 auto; padding: 3rem 0 4rem; }
+    .eyebrow { color: var(--green); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: .4rem 0 1rem; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.05; }
+    .lead { max-width: 700px; color: var(--muted); font-size: 1.15rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 2rem 0; }
+    article, .notice { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 1.25rem; }
+    article h2 { margin: 0 0 .35rem; font-size: 1.1rem; }
+    article p { margin: 0; color: var(--muted); }
+    .priority { display: inline-block; margin-bottom: .7rem; border-radius: 99px; padding: .15rem .65rem; background: #e3f2e9; color: var(--green); font-size: .82rem; font-weight: 700; }
+    code { border-radius: 4px; background: #eaf1ec; padding: .15rem .35rem; }
+    .notice { border-left: 4px solid var(--green); }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Store operations · offline decision support</p>
+    <h1>Make the next store action clear.</h1>
+    <p class="lead">The command center transforms supplied stock, order, and staffing snapshots into a validated queue for retail teams. It is a small, deterministic Go domain engine—not a live store connection.</p>
+    <section class="grid" aria-label="Supported operational actions">
+      <article><span class="priority">Critical / high</span><h2>Replenish stock</h2><p>Surface out-of-stock and below-reorder items with suggested units to target stock.</p></article>
+      <article><span class="priority">High</span><h2>Expedite fulfillment</h2><p>Call attention to open orders whose due time has passed; completed orders stay closed.</p></article>
+      <article><span class="priority">Medium</span><h2>Close staffing gaps</h2><p>Show how many additional scheduled team members are needed for a shift.</p></article>
+    </section>
+    <section class="notice" aria-labelledby="sample-title">
+      <h2 id="sample-title">Synthetic sample only</h2>
+      <p>The runnable demo uses invented store IDs, SKUs, order IDs, and timestamps. No customer information is included, and the program makes no network calls or changes to external systems.</p>
+      <p>Run locally with <code>go run ./cmd/demo</code>. See the <a href="architecture.md">architecture notes</a> and <a href="https://github.com/simoouahbiGHALINOA/eco-retail-command-center">source repository</a>.</p>
+    </section>
+    <footer>Inputs are validated before prioritization. Integrations and live operational use are outside this demo's scope.</footer>
+  </main>
+</body>
+</html>
