@@ -1,39 +1,55 @@
+<div align="center">
+
 # eco-retail-command-center
 
-A deterministic, offline operations board for surfacing store replenishment, overdue fulfillment, and staffing-coverage actions.
+**ECO-SYS | Retail Command Center**
 
-## What it does
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-retail-command-center/blob/main/LICENSE)
+[![Technology: Go](https://img.shields.io/badge/Technology-Go-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-retail-command-center)
 
-`BuildActionQueue` validates a batch of store snapshots and produces an actionable queue:
+</div>
 
-- Flags zero-on-hand SKUs as critical and other at/below-reorder items as high priority.
-- Suggests units needed to bring each item to its target stock.
-- Escalates overdue open fulfillment orders, while ignoring fulfilled/cancelled orders.
-- Identifies store shifts below required staffing and reports the coverage gap.
-- Sorts all actions deterministically by priority, store, reference, and action kind.
+---
 
-Invalid timestamps, negative counts, inconsistent stock targets, duplicate records, and unknown order states fail validation rather than producing a misleading board.
+## Overview
 
-## Run
+**eco-retail-command-center** is the ECO-SYS project for operations and command workflows. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
+
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Go**.
 
 ```powershell
-go run ./cmd/demo
-```
-
-The demo is intentionally self-contained and uses only synthetic store, stock, order, and shift data. It makes no network calls and does not connect to a point-of-sale, inventory, fulfillment, or staffing system.
-
-## Validate
-
-```powershell
-gofmt -w .
-go vet ./...
 go test ./...
-go build ./...
 ```
 
-## Documentation
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-- [Architecture](docs/architecture.md)
-- [Operations board overview](docs/index.html)
+## ECO-SYS integration
 
-The Pages workflow publishes the static `docs/` directory; it does not configure repository Pages settings.
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
+
+## License
+
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-retail-command-center/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
+
+---
+
+<div align="center">
+
+[Repository](https://github.com/simoouahbiGHALINOA/eco-retail-command-center) | [README](https://github.com/simoouahbiGHALINOA/eco-retail-command-center#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-retail-command-center/blob/main/LICENSE)
+
+</div>
